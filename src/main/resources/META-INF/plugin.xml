@@ -1,0 +1,31 @@
+<idea-plugin>
+    <id>works.unspecified.modalime</id>
+    <name>Modal IME Switcher</name>
+    <vendor email="admin@unspecified.work">unspecworks</vendor>
+
+    <description>
+        Automatically switches OS IME based on modal editing state (IdeaVim normal/insert).
+    </description>
+
+    <change-notes>
+        <![CDATA[
+        <ul>
+          <li>Switch IME to a fixed input source in Normal mode.</li>
+          <li>Restore previous IME on Insert mode and on editor focus regain.</li>
+          <li>Reflect focus changes to keep IME state consistent.</li>
+        </ul>
+        ]]>
+    </change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="works.unspecified.modalime.ImeSwitchService"/>
+        <projectActivity implementation="works.unspecified.modalime.ImeSwitchProjectActivity"/>
+        <postStartupActivity implementation="works.unspecified.modalime.ImeSwitchStartupActivity"/>
+        <applicationConfigurable
+            id="works.unspecified.modalime.settings"
+            displayName="Modal IME Switcher"
+            instance="works.unspecified.modalime.ImeSwitchConfigurable"/>
+    </extensions>
+</idea-plugin>
